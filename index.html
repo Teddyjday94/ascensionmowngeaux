@@ -45,7 +45,24 @@
           <a class="watch" href="gallery.html"><span aria-hidden="true"></span>Watch our work</a>
         </div>
       </div>
-      <img class="mower" src="images/bayou-mower.webp" width="1536" height="1024" alt="An illustrated mower cutting stripes beneath a Louisiana live oak" fetchpriority="high">
+      <section class="showcase" aria-label="Featured projects" aria-roledescription="carousel">
+        <div class="project-shots">
+          <img src="images/landscape-bed-front-01.jpg" width="1050" height="1400" alt="Green lawn and freshly planted beds along a front porch" fetchpriority="high" data-title="Front yard refresh" data-album="landscaping">
+          <img hidden data-src="images/commercial-mowing-estate.jpg" alt="A freshly mowed lawn across the front of a large home" data-title="Estate mowing" data-album="lawn">
+          <img hidden data-src="images/media/recent/fence-line-after-800w.jpg" alt="A newly mulched planting bed along a backyard fence" data-title="Fence line planting" data-album="before-after">
+          <img hidden data-src="images/excavator-dirt-work.jpg" alt="An excavator clearing a residential lot" data-title="Site preparation" data-album="site">
+        </div>
+        <div class="project-bar">
+          <a class="album-link" href="gallery.html?view=landscaping#projects" aria-live="polite" aria-atomic="true">
+            <small>01 / 04 &nbsp; Our work</small>
+            <strong>Front yard refresh</strong>
+          </a>
+          <div class="project-controls" hidden>
+            <button type="button" aria-label="Previous project">←</button>
+            <button type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+      </section>
     </div>
   </section>
   <dialog class="project-film" aria-labelledby="film-heading">
@@ -96,7 +113,7 @@
           <button type="button" aria-pressed="false" data-pair="images/media/side-yard-*.jpg">Side yard makeover</button>
           <button type="button" aria-pressed="false" data-pair="images/media/rock-bed-*.jpg">Rock bed installation</button>
         </div>
-        <a class="field-link" href="gallery.html">View the full gallery ↗</a>
+        <a class="field-link" href="gallery.html#projects">View the full gallery ↗</a>
       </div>
       <div class="print-frame"><div class="yard-compare">
         <img src="images/media/recent/fence-line-after-800w.jpg" alt="Fence line planting after" loading="lazy">

@@ -319,6 +319,14 @@ document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.main-nav');
   var backdrop = document.querySelector('.nav-backdrop');
+  var quote = document.querySelector('.header-cta');
+  if (toggle && quote && !quote.hasAttribute('aria-current')) {
+    var shortcut = document.createElement('a');
+    shortcut.className = 'quick-quote';
+    shortcut.href = quote.href;
+    shortcut.textContent = 'Free quote';
+    toggle.before(shortcut);
+  }
   var dropdownParent = document.querySelector('.has-dropdown');
   var servicesToggle = document.querySelector('.services-toggle');
   var desktopQuery = window.matchMedia('(min-width: 901px)');
@@ -477,7 +485,14 @@ document.addEventListener('DOMContentLoaded', function () {
     lightbox.classList.remove('open');
     document.body.classList.remove('viewing-photo');
     lightbox.setAttribute('aria-hidden', 'true');
-    if (lastGalleryTrigger) lastGalleryTrigger.focus();
+    if (lastGalleryTrigger) lastGalleryTrigger.focus({ preventScroll: true });
+    if (sharedKey) {
+      var current = new URL(location.href);
+      current.searchParams.delete('photo');
+      history.replaceState(history.state, '', current.href);
+      sharedKey = null;
+      lastGalleryTrigger.scrollIntoView({ block: 'center' });
+    }
   }
 
   if (galleryItems.length && lightbox) {
@@ -485,13 +500,71 @@ document.addEventListener('DOMContentLoaded', function () {
     var closeBtn = lightbox.querySelector('.lightbox-close');
 
     var items = Array.from(galleryItems);
+    var browserBar = document.querySelector('.browse');
+    if (browserBar) {
+      var albums = document.querySelectorAll('[data-gallery]');
+      var filters = Array.from(browserBar.querySelectorAll('[data-view]'));
+      function switchAlbum(view) {
+        if (!filters.some(button => button.dataset.view === view)) view = 'all';
+        filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+        albums.forEach(function (section) {
+          section.hidden = view !== 'all' && section.dataset.gallery !== view;
+          if (section.hidden) section.querySelectorAll('video').forEach(video => video.pause());
+        });
+        items = Array.from(galleryItems).filter(item => !item.closest('[hidden]'));
+        browserBar.querySelector('[role="status"]').textContent = items.length + ' photos';
+      }
+      filters.forEach(button => button.addEventListener('click', function () {
+        var url = new URL(window.location.href);
+        var view = button.dataset.view;
+        switchAlbum(view);
+        if (view === 'all') url.searchParams.delete('view');
+        else url.searchParams.set('view', view);
+        url.searchParams.delete('photo');
+        url.hash = 'projects';
+        history.replaceState(history.state, '', url.href);
+        browserBar.scrollIntoView({ block: 'start' });
+      }));
+      browserBar.hidden = false;
+      switchAlbum(new URLSearchParams(location.search).get('view'));
+      if (location.hash === '#projects') browserBar.scrollIntoView({ block: 'start' });
+    }
+    var caption = document.createElement('p');
+    caption.className = 'photo-description';
+    caption.setAttribute('aria-live', 'polite');
+    lightbox.appendChild(caption);
+    onProjectSwipe(lightboxInner, direction => showPhoto(activeIndex + direction));
     var activeIndex = 0;
     var controls = document.createElement('div');
     controls.className = 'photo-controls';
     controls.innerHTML = '<button type="button" aria-label="Previous photo">←</button><span aria-live="polite"></span><button type="button" aria-label="Next photo">→</button>';
     lightbox.appendChild(controls);
 
+    var copyLink = document.createElement('button');
+    copyLink.type = 'button';
+    copyLink.className = 'copy-photo';
+    copyLink.textContent = 'Copy photo link';
+    copyLink.setAttribute('aria-live', 'polite');
+    lightbox.appendChild(copyLink);
+    function projectKey(item) {
+      return item.dataset.full.split('/').pop().replace(/\.jpg$/i, '');
+    }
+    copyLink.addEventListener('click', async function () {
+      var item = items[activeIndex];
+      var url = new URL(location.pathname, location.origin);
+      url.searchParams.set('view', item.closest('[data-gallery]').dataset.gallery);
+      url.searchParams.set('photo', projectKey(item));
+      url.hash = 'projects';
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (items[activeIndex] === item) copyLink.textContent = 'Link copied';
+      } catch {
+        window.prompt('Copy this project link', url.href);
+      }
+    });
+
     function showPhoto(index) {
+      copyLink.textContent = 'Copy photo link';
       activeIndex = (index + items.length) % items.length;
       var item = items[activeIndex];
       var image = item.querySelector('img');
@@ -500,6 +573,7 @@ document.addEventListener('DOMContentLoaded', function () {
       var photo = document.createElement('img');
       photo.src = fullSrc;
       photo.alt = item.getAttribute('data-lightbox-label') || '';
+      caption.textContent = photo.alt;
       lightboxInner.textContent = '';
       lightboxInner.appendChild(photo);
       controls.querySelector('span').textContent = (activeIndex + 1) + ' / ' + items.length;
@@ -510,24 +584,24 @@ document.addEventListener('DOMContentLoaded', function () {
       if (event.key === 'ArrowLeft') showPhoto(activeIndex - 1);
       if (event.key === 'ArrowRight') showPhoto(activeIndex + 1);
       if (event.key === 'Tab') {
-        var first = event.shiftKey ? closeBtn : controls.lastElementChild;
+        var first = event.shiftKey ? closeBtn : copyLink;
         if (document.activeElement === first) {
           event.preventDefault();
-          (event.shiftKey ? controls.lastElementChild : closeBtn).focus();
+          (event.shiftKey ? copyLink : closeBtn).focus();
         }
       }
     });
 
-    galleryItems.forEach(function (item, index) {
+    galleryItems.forEach(function (item) {
       item.setAttribute('tabindex', '0');
       item.setAttribute('role', 'button');
       function openItem() {
-        showPhoto(index);
+        showPhoto(items.indexOf(item));
         document.body.classList.add('viewing-photo');
         lastGalleryTrigger = item;
         lightbox.classList.add('open');
         lightbox.setAttribute('aria-hidden', 'false');
-        if (closeBtn) closeBtn.focus();
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
       }
 
       item.addEventListener('click', openItem);
@@ -539,6 +613,12 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
+    // A link may select an existing gallery item, never an arbitrary image URL.
+    var sharedKey = new URLSearchParams(location.search).get('photo');
+    if (sharedKey) {
+      var shared = items.find(item => projectKey(item) === sharedKey);
+      if (shared) shared.click();
+    }
     if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
     lightbox.addEventListener('click', function (event) {
       if (event.target === lightbox) closeLightbox();
@@ -622,4 +702,46 @@ document.addEventListener('DOMContentLoaded', function () {
       reveal();
     });
   });
+})();
+
+// One-finger horizontal swipes only. Leave vertical scrolling and pinch zoom to the browser.
+function onProjectSwipe(surface, move) {
+  var start;
+  surface.addEventListener('touchstart', function (event) {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  surface.addEventListener('touchcancel', function () { start = null; });
+  surface.addEventListener('touchend', function (event) {
+    if (!start) return;
+    var end = event.changedTouches[0];
+    var dx = end.clientX - start.clientX;
+    var dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) move(dx < 0 ? 1 : -1);
+  }, { passive: true });
+}
+
+(function featureProjects() {
+  const root = document.querySelector('.showcase');
+  if (!root) return;
+  const shots = root.querySelectorAll('img');
+  const controls = root.querySelector('.project-controls');
+  const album = root.querySelector('.album-link');
+  const count = n => String(n).padStart(2, '0');
+  let active = 0;
+  function step(direction) {
+    const previous = shots[active];
+    active = (active + direction + shots.length) % shots.length;
+    const next = shots[active];
+    if (!next.hasAttribute('src')) next.src = next.dataset.src;
+    previous.hidden = true;
+    next.hidden = false;
+    album.href = 'gallery.html?view=' + next.dataset.album + '#projects';
+    album.querySelector('small').textContent = count(active + 1) + ' / ' + count(shots.length) + '   Our work';
+    album.querySelector('strong').textContent = next.dataset.title;
+  }
+  controls.firstElementChild.onclick = () => step(-1);
+  controls.lastElementChild.onclick = () => step(1);
+  controls.hidden = false;
+  onProjectSwipe(root, step);
 })();
