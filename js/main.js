@@ -225,6 +225,12 @@ function setupMotionSystem() {
     }
   }
 
+  // Animate visual details only. Text and controls stay visible throughout.
+  document.querySelectorAll('.job-set, .print-frame, .crew-shot, .ratings, .service-visual > .service-photo, .job-pair, .split-media, .surface-card').forEach(function (element) {
+    element.classList.add('project-motion');
+    revealTargets.push(element);
+  });
+
   addSectionHeadMotion();
   annotateHomepageMotion();
   annotateInteriorMotion();
@@ -500,6 +506,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var closeBtn = lightbox.querySelector('.lightbox-close');
 
     var items = Array.from(galleryItems);
+    function projectKey(item) {
+      return item.dataset.full.split('/').pop().replace(/\.jpg$/i, '');
+    }
     var browserBar = document.querySelector('.browse');
     if (browserBar) {
       var albums = document.querySelectorAll('[data-gallery]');
@@ -526,7 +535,9 @@ document.addEventListener('DOMContentLoaded', function () {
         browserBar.scrollIntoView({ block: 'start' });
       }));
       browserBar.hidden = false;
-      switchAlbum(new URLSearchParams(location.search).get('view'));
+      var filtersFromLink = new URLSearchParams(location.search);
+      var linkedPhoto = Array.from(galleryItems).find(item => projectKey(item) === filtersFromLink.get('photo'));
+      switchAlbum(linkedPhoto ? linkedPhoto.closest('[data-gallery]').dataset.gallery : filtersFromLink.get('view'));
       if (location.hash === '#projects') browserBar.scrollIntoView({ block: 'start' });
     }
     var caption = document.createElement('p');
@@ -546,9 +557,6 @@ document.addEventListener('DOMContentLoaded', function () {
     copyLink.textContent = 'Copy photo link';
     copyLink.setAttribute('aria-live', 'polite');
     lightbox.appendChild(copyLink);
-    function projectKey(item) {
-      return item.dataset.full.split('/').pop().replace(/\.jpg$/i, '');
-    }
     copyLink.addEventListener('click', async function () {
       var item = items[activeIndex];
       var url = new URL(location.pathname, location.origin);
@@ -744,4 +752,61 @@ function onProjectSwipe(surface, move) {
   controls.lastElementChild.onclick = () => step(1);
   controls.hidden = false;
   onProjectSwipe(root, step);
+})();
+
+(function planQuote() {
+  const plan = document.querySelector('.planner');
+  if (!plan) return;
+  const get = selector => plan.querySelector(selector);
+  const choices = name => Array.from(plan.querySelectorAll('input[name="' + name + '"]'));
+  const params = new URLSearchParams(location.search);
+  const jobs = choices('job');
+  const surfaces = choices('wash');
+  const summary = get('textarea');
+  const send = document.getElementById('send-request');
+  const status = get('[role=status]');
+  const copied = send.querySelector('[role=status]');
+  const selectedLabels = boxes => boxes.filter(box => box.checked).map(box => box.nextElementSibling.textContent);
+  jobs.forEach(job => { job.checked = params.getAll('service').includes(job.value); });
+  surfaces.forEach(box => { box.checked = params.getAll('surface').includes(box.value); });
+
+  function syncPlan() {
+    const washing = get('[value="pressure-washing"]').checked;
+    const mowing = get('[value="lawn-care"]').checked;
+    get('.surfaces').hidden = !washing;
+    get('.frequency').hidden = !mowing;
+    const selected = selectedLabels(jobs);
+    const areas = selectedLabels(surfaces);
+    const city = get('[name=city]').value;
+    const frequency = get('[name=frequency]').value;
+    const lines = ['Please quote ' + selected.join(', ') + '.'];
+    if (washing && areas.length) lines.push('Surfaces: ' + areas.join(', '));
+    if (mowing) lines.push('Mowing: ' + (frequency || 'Please recommend a schedule'));
+    if (city) lines.push('Area: ' + city);
+    lines.push('Preferred timing: ' + get('[name=when]').value);
+    summary.value = selected.length ? lines.join('\n') : '';
+    get('.plan-output').hidden = !selected.length;
+    get('.plan-tip').hidden = !!selected.length;
+    get('.email-plan').href = 'mailto:amngllc@gmail.com?subject=Property%20quote%20request&body=' + encodeURIComponent(summary.value);
+    status.textContent = '';
+    copied.textContent = '';
+  }
+
+  plan.addEventListener('change', syncPlan);
+  get('button').addEventListener('click', async () => {
+    if (!summary.value) return;
+    try {
+      await navigator.clipboard.writeText(summary.value);
+      copied.textContent = 'Summary copied. Paste it into the job details before submitting.';
+      send.focus({ preventScroll: true });
+      send.scrollIntoView({ block: 'start' });
+    } catch {
+      summary.focus();
+      summary.select();
+      status.textContent = 'Copy the selected text, then paste it into the form below.';
+    }
+  });
+  syncPlan();
+  plan.hidden = false;
+  if (location.hash === '#send-request') send.scrollIntoView({ block: 'start' });
 })();

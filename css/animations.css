@@ -414,3 +414,21 @@ p.motion-heading {
   animation: none !important;
   will-change: auto !important;
 }
+
+/* A single pass over the photos. The page remains readable without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .project-motion.is-visible img,
+  .motion-ready .gallery-grid .photo-placeholder.is-visible img {
+    animation: settle-photo .85s cubic-bezier(.2,.7,.2,1);
+  }
+  .motion-ready .project-motion.is-visible .field-label::before,
+  .motion-ready .project-motion.is-visible .surface-list a {
+    animation: settle-line .5s ease-out;
+  }
+  .motion-ready .project-motion.is-visible .surface-list a:nth-child(even) { animation-delay: .09s; }
+  @keyframes settle-photo {
+    from { transform: scale(1.065) translateY(1.8%); filter: saturate(.68); }
+    to { transform: none; filter: none; }
+  }
+  @keyframes settle-line { from { transform: translateY(8px); } to { transform: none; } }
+}

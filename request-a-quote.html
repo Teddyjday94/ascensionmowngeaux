@@ -27,7 +27,53 @@
 </head>
 <body> <header class="site-header"> <div class="container header-inner"> <a class="logo" href="index.html" aria-label="Ascension Mow N' Geaux home"> <img src="images/logo.png" alt="Ascension Mow N' Geaux"> </a> <a class="field-call" href="tel:12253331991" aria-label="Call (225) 333-1991"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></svg><span>(225) 333-1991</span></a> <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"> <span></span><span></span><span></span> </button> <nav class="main-nav" id="site-navigation" aria-label="Primary navigation"> <ul class="nav-list"> <li><a href="index.html">Home</a></li> <li><a href="our-story.html">Our Story</a></li> <li class="has-dropdown"> <div class="services-control"> <a href="services.html">Services</a> <button class="services-toggle" type="button" aria-expanded="false" aria-label="Show services"><span aria-hidden="true"></span></button> </div> <ul class="dropdown" aria-label="Services"> <li><a href="services/lawn-care.html#lawn-maintenance">Lawn Maintenance</a></li> <li><a href="services/landscaping.html#landscape-cleanup">Landscape Cleanup</a></li> <li><a href="services/landscaping.html#design-build">Landscape Design &amp; Build</a></li> <li><a href="services/lawn-care.html#herbicide-application">Herbicide Application</a></li> <li><a href="services/dirt-work-site-work.html#dump-trailer-services">Dump Trailer Services</a></li> <li><a href="services/landscaping.html#sod-installation">Sod Installation</a></li> <li><a href="services/dirt-work-site-work.html">Dirt Work &amp; Site Work</a></li> <li><a href="services/soft-washing-pressure-washing.html">Pressure Washing</a></li> <li><a href="services/irrigation.html">Irrigation</a></li> </ul> </li> <li><a href="gallery.html">Gallery</a></li> </ul> <a class="header-cta" href="request-a-quote.html" aria-current="page">Get a Quote</a> </nav> </div> <button class="nav-backdrop" type="button" aria-label="Close menu" hidden></button>
 </header> <section class="page-header quote-banner"> <div class="container page-header-grid"> <div class="page-header-copy"> <p class="kicker">Contact Us</p> <h1>Request a free quote.</h1> <p>Tell us where you need service in Prairieville, Gonzales, Baton Rouge or nearby communities.</p> </div> <div class="page-header-media"> <img src="images/media/estate-lawn-wide.jpg" alt="Freshly maintained lawn surrounding a brick home"> </div> </div>
-</section> <section class="section-white"> <div class="container quote-layout"> <div class="jobber-embed-shell"> <div class="quote-form-intro"> <p class="kicker">Free estimate</p> <h2>Tell us what needs attention.</h2> <p>Share the property address, the services you need, and any photos that will help us understand the job. Your request goes straight into our scheduling system.</p> </div> <p class="jobber-fallback"><a href="https://clienthub.getjobber.com/client_hubs/3adc7df3-2357-4067-8301-88630fbea38f/public/work_request/embedded_work_request_form" target="_blank" rel="noopener">Open the secure form in a new tab</a>.</p> <div id="3adc7df3-2357-4067-8301-88630fbea38f" class="jobber-inline-work-request"></div> <script src="https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js" clienthub_id="3adc7df3-2357-4067-8301-88630fbea38f" form_url="https://clienthub.getjobber.com/client_hubs/3adc7df3-2357-4067-8301-88630fbea38f/public/work_request/embedded_work_request_form"></script>  </div> <aside class="quote-contact-card"> <p class="kicker">Prefer to talk?</p> <h2>Call the crew directly.</h2> <p>We can talk through the property, the timing, and which service makes sense.</p> <a class="btn btn-primary" href="tel:12253331991">Call (225) 333-1991</a> <a class="quote-email" href="mailto:amngllc@gmail.com">amngllc@gmail.com</a> <div class="quote-ready-list"> <h3>Helpful details to have ready</h3> <ul> <li>Property address</li> <li>Service or problem area</li> <li>Photos of the current condition</li> </ul> </div> </aside> </div>
+</section> <section class="planner" aria-labelledby="plan-heading" hidden>
+  <div class="container">
+    <div class="plan-top">
+      <div><p class="field-label">Plan your request</p><h2 id="plan-heading">What can we help with?</h2></div>
+      <a href="#send-request">Skip to the form ↓</a>
+    </div>
+    <div class="plan-columns">
+      <div class="plan-fields">
+        <fieldset><legend>Choose one or more services</legend>
+          <div class="plan-options">
+            <label><input type="checkbox" name="job" value="lawn-care"><span>Lawn care</span></label>
+            <label><input type="checkbox" name="job" value="landscaping"><span>Landscaping &amp; sod</span></label>
+            <label><input type="checkbox" name="job" value="irrigation"><span>Irrigation</span></label>
+            <label><input type="checkbox" name="job" value="dirt-work-site-work"><span>Dirt work &amp; hauling</span></label>
+            <label><input type="checkbox" name="job" value="pressure-washing"><span>Pressure washing</span></label>
+            <label><input type="checkbox" name="job" value="other"><span>Something else</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="surfaces" hidden><legend>Which surfaces?</legend>
+          <div class="plan-options">
+            <label><input type="checkbox" name="wash" value="driveway"><span>Driveway</span></label>
+            <label><input type="checkbox" name="wash" value="walkway"><span>Walkway</span></label>
+            <label><input type="checkbox" name="wash" value="patio"><span>Patio</span></label>
+            <label><input type="checkbox" name="wash" value="fence"><span>Fence</span></label>
+          </div>
+        </fieldset>
+        <div class="plan-selects">
+          <label>Property location<select name="city"><option value="">Choose area</option><option>Prairieville</option><option>Gonzales</option><option>Baton Rouge</option><option value="Nearby area, please confirm service">Nearby area</option></select></label>
+          <label>Preferred timing<select name="when"><option>Flexible</option><option>First available</option><option>Within a month</option><option>Planning ahead</option></select></label>
+          <label class="frequency" hidden>Mowing schedule<select name="frequency"><option value="">Help me decide</option><option>Weekly</option><option>Every two weeks</option><option>One visit</option></select></label>
+        </div>
+      </div>
+      <aside class="plan-preview">
+        <h3>Your project</h3>
+        <p class="plan-tip">Select a service to build a summary. You can also go straight to the form.</p>
+        <div class="plan-output" hidden>
+          <textarea aria-label="Project summary" readonly rows="5"></textarea>
+          <p>Copy your summary and paste it into the job details below. Submit the form to send your request.</p>
+          <button type="button" class="btn btn-primary">Copy &amp; go to form</button>
+          <span role="status"></span>
+          <a class="email-plan" href="mailto:amngllc@gmail.com">Open an email draft instead ↗</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<section class="section-white" id="send-request" tabindex="-1"> <div class="container quote-layout"> <div class="jobber-embed-shell"> <div class="quote-form-intro"> <p class="kicker">Free estimate</p> <h2>Send your request.</h2><p class="copied-note" role="status"></p> <p>Include your address, the work you need and any photos of the area.</p> </div> <p class="jobber-fallback"><a href="https://clienthub.getjobber.com/client_hubs/3adc7df3-2357-4067-8301-88630fbea38f/public/work_request/embedded_work_request_form" target="_blank" rel="noopener">Open the secure form in a new tab</a>.</p> <div id="3adc7df3-2357-4067-8301-88630fbea38f" class="jobber-inline-work-request"></div> <script src="https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js" clienthub_id="3adc7df3-2357-4067-8301-88630fbea38f" form_url="https://clienthub.getjobber.com/client_hubs/3adc7df3-2357-4067-8301-88630fbea38f/public/work_request/embedded_work_request_form"></script>  </div> <aside class="quote-contact-card"> <p class="kicker">Prefer to talk?</p> <h2>Call the crew directly.</h2> <p>We can talk through the property, the timing, and which service makes sense.</p> <a class="btn btn-primary" href="tel:12253331991">Call (225) 333-1991</a> <a class="quote-email" href="mailto:amngllc@gmail.com">amngllc@gmail.com</a> <div class="quote-ready-list"> <h3>Helpful details to have ready</h3> <ul> <li>Property address</li> <li>Service or problem area</li> <li>Photos of the current condition</li> </ul> </div> </aside> </div>
 </section> <section class="section-parchment"> <div class="container"> <div class="section-head"> <p class="kicker">Service Area</p> <h2>Where we work.</h2> </div> <div class="value-grid"> <div class="value-item"><h3 class="service-area-name">Prairieville</h3></div> <div class="value-item"><h3 class="service-area-name">Gonzales</h3></div> <div class="value-item"><h3 class="service-area-name">Baton Rouge</h3></div> </div> </div>
 </section> <footer class="site-footer"> <div class="container footer-grid"> <div> <div class="footer-logo"> <span class="mark"><img src="images/logo.png" alt="Ascension Mow N' Geaux logo"></span> Ascension Mow N' Geaux </div> <p class="footer-summary">Family-run lawn care and landscaping, serving Ascension Parish since 2015.</p> </div> <div> <h4>Quick Links</h4> <ul> <li><a href="index.html">Home</a></li> <li><a href="our-story.html">Our Story</a></li> <li><a href="gallery.html">Gallery</a></li> <li><a href="request-a-quote.html">Get a Quote</a></li> </ul> </div> <div> <h4>Get in Touch</h4> <ul> <li><a href="mailto:amngllc@gmail.com">amngllc@gmail.com</a></li> <li><a href="tel:12253331991">(225) 333-1991</a></li> </ul> </div> <div> <h4>Service Area</h4> <ul> <li>Prairieville</li> <li>Gonzales</li> <li>Baton Rouge</li> </ul> </div> </div> <div class="container footer-bottom"> <span>&copy; 2026 Ascension Mow N' Geaux. All rights reserved.</span> <span>Site by Sidequest Creative</span> </div>
 </footer> <script src="js/main.js"></script>

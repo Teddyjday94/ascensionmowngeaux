@@ -109,10 +109,13 @@ test('services page uses only appropriate proof photos for the grouped services'
   assert.match(html, /images\/irrigation-trench\.jpg/);
   assert.match(html, /media\/recent\/site-prep-equipment\.mp4/);
   assert.match(html, /images\/media\/recent\/land-clearing-excavator\.jpg/);
-  assert.match(html, /images\/pressure-washed-driveway\.jpg/);
+  assert.doesNotMatch(html, /pressure-washed-driveway\.jpg/);
 
   const pressureSection = html.match(/id="pressure-washing"[\s\S]*?<\/section>/)?.[0] || '';
-  assert.match(pressureSection, /pressure-washed-driveway\.jpg/);
+  for (const surface of ['driveway', 'patio', 'walkway', 'fence']) {
+    assert.ok(pressureSection.includes('service=pressure-washing&amp;surface=' + surface));
+  }
+  assert.doesNotMatch(pressureSection, /<img|<video/);
   assert.doesNotMatch(pressureSection, /fresh-mow|estate-lawn|zero-turn/);
 
   const dirtSection = html.match(/id="dirt-work-site-work"[\s\S]*?<\/section>/)?.[0] || '';
@@ -182,10 +185,12 @@ test('shared navigation and gallery behaviors remain intact', () => {
 test('homepage still follows the proof-first content flow', () => {
   const html = htmlFor('index.html');
   const orderedMarkers = [
-    'class="hero"',
-    'class="trust-strip"',
-    'id="services"',
-    'class="project-proof"',
+    'class="poster"',
+    'class="showcase"',
+    'class="field-services"',
+    'id="results"',
+    'class="ratings"',
+    'class="field-story"',
     'class="cta-band"',
   ];
   const positions = orderedMarkers.map((marker) => html.indexOf(marker));
