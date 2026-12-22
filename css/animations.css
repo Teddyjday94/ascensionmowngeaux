@@ -80,10 +80,10 @@ html.motion-ready {
 }
 
 .site-header.is-scrolled {
-  background: rgba(7, 21, 13, 0.985);
+  background: var(--paper);
   border-bottom-color: rgba(148, 207, 62, 0.22);
   box-shadow: 0 12px 34px rgba(4, 17, 10, 0.22);
-  backdrop-filter: blur(22px);
+  backdrop-filter: none;
 }
 
 .site-header.is-scrolled .header-inner {

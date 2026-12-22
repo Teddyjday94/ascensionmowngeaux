@@ -341,7 +341,7 @@ function serviceHeader() {
   return `<header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="../index.html" aria-label="Ascension Mow N' Geaux home"><img src="../images/logo.png" alt="Ascension Mow N' Geaux"></a>
-    <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="field-call" href="tel:12253331991" aria-label="Call (225) 333-1991"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></svg><span>(225) 333-1991</span></a> <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="site-navigation" aria-label="Primary navigation">
       <ul class="nav-list">
         <li><a href="../index.html">Home</a></li>
@@ -478,29 +478,6 @@ for (const file of ['favicon.ico', 'apple-touch-icon.png']) await copyDir(file);
 for (const [file, page] of Object.entries(pages)) {
   const source = resolve(root, file);
   let html = await readFile(source, 'utf8');
-  if (file === 'index.html') {
-    html = html.replace(
-      '<section class="cta-band">',
-      `<section class="section-white" aria-labelledby="local-service-area-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Local service area</p>
-        <h2 id="local-service-area-heading">Lawn care and property services across Ascension and Livingston Parishes.</h2>
-        <p>Ascension Mow N' Geaux serves Prairieville, Gonzales, Baton Rouge, Livingston and nearby communities with lawn maintenance, landscaping, irrigation, dirt work, hauling and pressure washing.</p>
-      </div>
-      <div class="service-pill-row" aria-label="Popular local services">
-        <a class="service-pill" href="services/lawn-care.html">Lawn Care</a>
-        <a class="service-pill" href="services/landscaping.html">Landscaping</a>
-        <a class="service-pill" href="services/irrigation.html">Irrigation</a>
-        <a class="service-pill" href="services/dirt-work-site-work.html">Dirt Work</a>
-        <a class="service-pill" href="services/soft-washing-pressure-washing.html">Pressure Washing</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">`
-    );
-  }
   html = injectSeo(html, page);
   await writeFile(resolve(out, file), html);
 }
