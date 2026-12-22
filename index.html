@@ -7,7 +7,7 @@
 <meta name="description" content="Local lawn care, landscaping, irrigation, dirt work, hauling and pressure washing in Prairieville, Gonzales and Baton Rouge. Family-run since 2015.">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="stylesheet" href="css/styles.css">
-<link rel="preload" as="font" type="font/woff2" href="css/fonts/Fraunces-400Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="css/fonts/anton.woff2" crossorigin>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://ascensionmowngeaux.com/">
 <link rel="alternate" hreflang="en-US" href="https://ascensionmowngeaux.com/">
@@ -29,32 +29,38 @@
 <body>
 <header class="site-header"> <div class="container header-inner"> <a class="logo" href="index.html" aria-label="Ascension Mow N' Geaux home"> <img src="images/logo.png" alt="Ascension Mow N' Geaux"> </a> <a class="field-call" href="tel:12253331991" aria-label="Call (225) 333-1991"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></svg><span>(225) 333-1991</span></a> <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"> <span></span><span></span><span></span> </button> <nav class="main-nav" id="site-navigation" aria-label="Primary navigation"> <ul class="nav-list"> <li><a href="index.html" aria-current="page">Home</a></li> <li><a href="our-story.html">Our Story</a></li> <li class="has-dropdown"> <div class="services-control"> <a href="services.html">Services</a> <button class="services-toggle" type="button" aria-expanded="false" aria-label="Show services"><span aria-hidden="true"></span></button> </div> <ul class="dropdown" aria-label="Services"> <li><a href="services/lawn-care.html#lawn-maintenance">Lawn Maintenance</a></li> <li><a href="services/landscaping.html#landscape-cleanup">Landscape Cleanup</a></li> <li><a href="services/landscaping.html#design-build">Landscape Design &amp; Build</a></li> <li><a href="services/lawn-care.html#herbicide-application">Herbicide Application</a></li> <li><a href="services/dirt-work-site-work.html#dump-trailer-services">Dump Trailer Services</a></li> <li><a href="services/landscaping.html#sod-installation">Sod Installation</a></li> <li><a href="services/dirt-work-site-work.html">Dirt Work &amp; Site Work</a></li> <li><a href="services/soft-washing-pressure-washing.html">Pressure Washing</a></li> <li><a href="services/irrigation.html">Irrigation</a></li> </ul> </li> <li><a href="gallery.html">Gallery</a></li> </ul> <a class="header-cta" href="request-a-quote.html">Get a Quote</a> </nav> </div> <button class="nav-backdrop" type="button" aria-label="Close menu" hidden></button>
 </header> <main>
-  <section class="grounds" aria-label="Featured projects">
-    <div class="grounds-scenes">
-      <picture>
-        <source media="(max-width: 700px)" srcset="images/landscape-bed-new-tree.jpg">
-        <img src="images/commercial-mowing-estate.jpg" alt="A landscaped front yard in Louisiana" data-project="Lawn &amp; landscape care" fetchpriority="high" class="selected">
-      </picture>
-      <img src="images/media/recent/front-corner-bed-wide-800w.jpg" alt="A newly planted bed along a brick home" data-project="Landscape installation" loading="lazy">
-      <img src="images/media/crew-truck-trailer.jpg" alt="Our work truck, trailer and riding mower on site" data-project="Our equipment" loading="lazy">
-    </div>
-    <div class="container grounds-inner">
-      <div class="grounds-copy">
-        <p class="field-label">Ascension Parish, Louisiana</p>
-        <h1 aria-label="Lawn care and landscaping that shows from the road.">Lawn care and<br>landscaping that<br><em>shows from the road.</em></h1>
-        <p class="grounds-intro">Family owned since 2015. We mow, plant and maintain yards across Prairieville, Gonzales and Baton Rouge.</p>
-        <div class="grounds-actions">
+  <section class="poster" aria-label="Ascension Mow N' Geaux">
+    <div class="container poster-layout">
+      <div class="poster-copy">
+        <p class="parish">
+          <svg viewBox="0 0 32 34" aria-hidden="true" width="24" height="26" fill="currentColor"><path d="M16 0C7 12 15 14 15 21h-2C12 4-6 12 3 21c-1-6 6-7 7 0H8v3h5c-1 3-3 4-6 4 3 3 6 1 8-2-1 3-1 5 1 8 2-3 2-5 1-8 2 3 5 5 8 2-3 0-5-1-6-4h5v-3h-2c1-7 8-6 7 0 9-9-9-17-10 0h-2C17 14 25 12 16 0Z"/></svg>
+          Ascension Parish, LA <span></span> Est. 2015
+        </p>
+        <h1>
+          <img class="slogan" src="images/we-mow.webp" alt="We mow. You Geaux." width="1706" height="922" fetchpriority="high">
+          <span>Lawn care and landscaping that shows from the road.</span>
+        </h1>
+        <div class="poster-actions">
           <a class="btn btn-primary" href="request-a-quote.html">Get a free quote</a>
-          <a class="see-work" href="#results">See our work <span aria-hidden="true">↓</span></a>
+          <a class="watch" href="gallery.html"><span aria-hidden="true"></span>Watch our work</a>
         </div>
       </div>
-      <div class="scene-control" hidden>
-        <span aria-live="polite" aria-atomic="true">01 / 03 &nbsp; Lawn &amp; landscape care</span>
-        <button type="button" aria-label="Previous photo" data-step="-1">←</button>
-        <button type="button" aria-label="Next photo" data-step="1">→</button>
-      </div>
+      <img class="mower" src="images/bayou-mower.webp" width="1536" height="1024" alt="An illustrated mower cutting stripes beneath a Louisiana live oak" fetchpriority="high">
     </div>
   </section>
+  <dialog class="project-film" aria-labelledby="film-heading">
+    <div class="film-bar">
+      <h2 id="film-heading">On the job</h2>
+      <form method="dialog"><button aria-label="Close video">×</button></form>
+    </div>
+    <video muted controls playsinline preload="none" aria-label="Project video"></video>
+    <p class="film-error" hidden>This clip is unavailable. <a href="gallery.html">View project photos</a></p>
+    <div class="clip-list">
+      <button type="button" data-clip="landscape-bed-walkthrough">Landscape beds</button>
+      <button type="button" data-clip="site-prep-equipment">Site prep</button>
+    </div>
+    <a href="gallery.html" class="field-link">See all projects →</a>
+  </dialog>
   <nav class="field-services" aria-label="Explore services">
     <div class="container">
       <a href="services/lawn-care.html">
@@ -82,9 +88,9 @@
   <section class="yard section-white" id="results" aria-labelledby="results-title">
     <div class="container yard-layout">
       <div>
-        <p class="field-label">Before &amp; after</p>
-        <h2 id="results-title">A closer look<br>at <em>our work.</em></h2>
-        <p>Move the slider to see what changed. Pick another project to compare the details.</p>
+        <p class="field-label">Real projects</p>
+        <h2 id="results-title">Before <em>&amp; after.</em></h2>
+        <p>Drag across the photo to see how our crew tackled each job.</p>
         <div class="yard-picks" aria-label="Select a project" role="group">
           <button type="button" aria-pressed="true" data-pair="images/media/recent/fence-line-*-800w.jpg">Fence line planting</button>
           <button type="button" aria-pressed="false" data-pair="images/media/side-yard-*.jpg">Side yard makeover</button>
@@ -92,21 +98,21 @@
         </div>
         <a class="field-link" href="gallery.html">View the full gallery ↗</a>
       </div>
-      <div class="yard-compare">
+      <div class="print-frame"><div class="yard-compare">
         <img src="images/media/recent/fence-line-after-800w.jpg" alt="Fence line planting after" loading="lazy">
         <img src="images/media/recent/fence-line-before-800w.jpg" alt="Fence line planting before" loading="lazy">
         <span>Before</span><span>After</span>
         <i aria-hidden="true"></i>
         <input type="range" min="0" max="100" value="48" aria-label="Fence line planting, percentage of before photo visible">
-      </div>
+      </div></div>
     </div>
   </section>
   <section class="field-story" aria-labelledby="local-seo-proof-heading">
     <div class="container yard-layout">
-      <img src="images/media/crew-truck-trailer.jpg" alt="The Mow N' Geaux truck and trailer ready for a day of mowing" loading="lazy">
+      <div class="crew-shot"><img src="images/media/crew-truck-trailer.jpg" alt="The Mow N' Geaux truck and trailer ready for a day of mowing" loading="lazy"><span>Prairieville, LA</span></div>
       <div>
         <p class="field-label">Family owned since 2015</p>
-        <h2 id="local-seo-proof-heading">It started with <em>one mower.</em></h2>
+        <h2 id="local-seo-proof-heading">One mower.<br><em>One family.</em></h2>
         <p>Neighbors passed along our number, and the mowing route grew. Today you can call that same local crew to lay sod, install irrigation or get a lot ready for a new build.</p>
         <a class="field-link" href="our-story.html">Read our story ↗</a>
         <div class="field-area">
@@ -119,7 +125,7 @@
   </section>
   <section class="cta-band">
     <div class="container">
-      <div><p class="kicker">Free estimates</p><h2>What does your yard need?</h2>
+      <div><p class="kicker">Free estimates</p><h2>Ready to Geaux?</h2>
       <p>Send us a photo or call <a href="tel:12253331991">(225) 333-1991</a> to talk through the job.</p></div>
       <a class="btn btn-primary" href="request-a-quote.html">Get a free quote</a>
     </div>

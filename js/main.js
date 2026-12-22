@@ -557,29 +557,50 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 
-// Visitors control the pace of the featured projects.
-(function setupProjects() {
-  const controls = document.querySelector('.scene-control');
-  if (!controls) return;
-  const scenes = document.querySelectorAll('.grounds-scenes img');
-  const label = controls.querySelector('span');
-  let active = 0;
-  const count = n => String(n).padStart(2, '0');
-  function showScene(index) {
-    active = (index + scenes.length) % scenes.length;
-    scenes.forEach((scene, i) => {
-      scene.classList.toggle('selected', i === active);
-      scene.setAttribute('aria-hidden', String(i !== active));
-    });
-    label.textContent = count(active + 1) + ' / ' + count(scenes.length) + '   ' + scenes[active].dataset.project;
+// Keep the gallery link as a fallback for browsers without native dialogs.
+(function setupFilm() {
+  const film = document.querySelector('.project-film');
+  if (!film || !film.showModal) return;
+  const open = document.querySelector('.watch');
+  const clips = film.querySelectorAll('[data-clip]');
+  const player = film.querySelector('video');
+  const error = film.querySelector('.film-error');
+  function play(button) {
+    const url = 'media/recent/' + button.dataset.clip;
+    clips.forEach(clip => clip.setAttribute('aria-pressed', String(button === clip)));
+    error.hidden = true;
+    player.setAttribute('aria-label', button.textContent);
+    player.poster = url + '-poster.jpg';
+    player.src = url + '.mp4';
+    // Native controls remain available if the browser blocks autoplay.
+    player.play().catch(() => {});
   }
-  controls.querySelectorAll('button').forEach(button => {
-    button.addEventListener('click', () => showScene(active + Number(button.dataset.step)));
+  player.addEventListener('error', () => { error.hidden = false; });
+  clips.forEach(clip => clip.addEventListener('click', () => play(clip)));
+  open.setAttribute('aria-haspopup', 'dialog');
+  open.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.showModal();
+    document.body.classList.add('viewing-photo');
+    play(clips[0]);
   });
-  showScene(0);
-  controls.hidden = false;
+  film.addEventListener('click', event => {
+    if (event.target !== film) return;
+    const r = film.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right ||
+        event.clientY < r.top || event.clientY > r.bottom) film.close();
+  });
+  film.addEventListener('close', () => {
+    player.pause();
+    document.body.classList.remove('viewing-photo');
+    open.focus();
+  });
+})();
 
+(function setupComparison() {
   const comparison = document.querySelector('.yard-compare');
+  if (!comparison) return;
   const slider = comparison.querySelector('input');
   const photos = comparison.querySelectorAll('img');
   const picks = document.querySelectorAll('[data-pair]');
