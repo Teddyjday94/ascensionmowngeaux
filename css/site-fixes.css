@@ -19,133 +19,98 @@ body {
   }
 }
 
-/* Interior page heroes: turn the framed photo into a full-bleed background layer. */
-.page-header {
-  isolation: isolate;
-  min-height: clamp(390px, 48vw, 610px);
-  display: flex;
-  align-items: center;
-  background: var(--pine-950);
-}
-
-.page-header .container {
-  position: static;
-  z-index: auto;
-}
-
-.page-header-grid {
-  display: block;
-}
-
-.page-header-copy {
+/* Interior pages pair the original photos with the same printed palette. */
+body .page-header, body .services-hero {
   position: relative;
-  z-index: 2;
-  width: min(100%, 760px);
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--paper);
+  background: var(--forest) var(--grain);
+  padding: clamp(3.5rem,6vw,6rem) 0;
+  border-bottom: 5px solid var(--shoot);
 }
-
-.page-header-media {
+body .page-header::after, body .services-hero::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: auto;
+  inset: auto -5% -28% auto;
+  top: auto;
+  z-index: -1;
+  width: 53%;
+  height: 125%;
+  border: 0;
+  background: radial-gradient(#f9cc49 1.4px, transparent 1.6px) 0 0/9px 9px;
+  border-radius: 50%;
+  opacity: .34;
+  transform: none;
+}
+body .page-header-grid, body .services-hero .container {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: clamp(2rem,6vw,6rem);
+}
+body .services-hero-copy { display: block; margin: 0; }
+body .page-header .kicker, body .services-hero .kicker {
+  color: var(--shoot);
+  font-size: .78rem;
+  letter-spacing: .12em;
+  margin-bottom: 1rem;
+}
+body .services-hero h1, body .page-header h1 {
+  max-width: 18ch;
+  font-size: clamp(2.65rem,5.1vw,5.25rem);
+  margin-bottom: .34em;
+  color: var(--paper);
+  text-wrap: balance;
+}
+body .page-header-copy > p:last-child, body .services-hero-copy > p:last-child {
+  margin: 0;
+  max-width: 50ch;
+  font-size: clamp(1rem,1.32vw,1.14rem);
+  color: #fff9e9;
+}
+body .services-hero-photo-frame, body .page-header-media {
+  position: relative;
+  width: 100%;
+  height: clamp(265px,26vw,395px);
   aspect-ratio: auto;
-  border: 0;
-  border-radius: 0;
-  background-color: var(--pine-950);
-  background-position: center;
-  background-size: cover;
-  box-shadow: none;
+  overflow: hidden;
+  background: var(--pine-800);
+  border: 8px solid var(--paper);
+  border-radius: 3px;
+  box-shadow: 8px 9px 0 var(--shoot);
+  transform: rotate(2.5deg);
 }
-
-.page-header-media::after {
-  content: '';
+body .page-header-media.motion-hero-depth { inset: auto; transform: rotate(2.5deg); }
+body .page-header-media::after, body .services-hero-photo figcaption { display: none; }
+body .page-header-media img, body .services-hero-photo img {
   position: absolute;
   inset: 0;
-  border: 0;
-  border-radius: 0;
-  background:
-    linear-gradient(90deg, rgba(4, 17, 10, 0.94) 0%, rgba(4, 17, 10, 0.84) 42%, rgba(4, 17, 10, 0.58) 72%, rgba(4, 17, 10, 0.66) 100%),
-    linear-gradient(0deg, rgba(4, 17, 10, 0.42), rgba(4, 17, 10, 0.08) 55%);
-  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-
-.page-header-media img {
-  opacity: 0;
-  pointer-events: none;
+body .services-hero-photo { display: block; margin: 0; }
+body .page-header.quote-banner { padding: 2.5rem 0; }
+body .quote-banner .page-header-grid { display: block; }
+body .quote-banner .page-header-media { display: none; }
+body .quote-banner h1 { max-width: none; font-size: clamp(2.4rem,4.5vw,4rem); }
+body .quote-banner .page-header-copy > p:last-child { max-width: 69ch; }
+body .quote-banner::after { width: 32%; }
+body .service-section-number { color: var(--kelly); text-transform: uppercase; letter-spacing: .04em; font-weight: 400; }
+body .service-section-dark .service-section-number, body .service-section-dark .kicker { color: var(--shoot); }
+body .service-detail h3 { font-weight: 400; font-size: 1.4rem; }
+body .services-cta, body .quote-contact-card { background: var(--forest) var(--grain); }
+body .service-photo, body .gallery-grid .photo-placeholder {
+  border-radius: 4px;
+  box-shadow: 3px 4px 0 var(--forest);
+  border: 2px solid var(--forest);
 }
-
-.page-header::after {
-  z-index: 1;
-  pointer-events: none;
-}
-
-body:has(.nav-list a[href="our-story.html"][aria-current="page"]) .page-header-media {
-  background-image: url('../images/media/landscape-install-in-progress.jpg');
-  background-position: center 48%;
-}
-
-body:has(.nav-list a[href="gallery.html"][aria-current="page"]) .page-header-media {
-  background-image: url('../images/landscape-bed-front-02.jpg');
-  background-position: center 58%;
-}
-
-body:has(.header-cta[href="request-a-quote.html"][aria-current="page"]) .page-header-media {
-  background-image: url('../images/media/maintained-bed-drive.jpg');
-  background-position: center 54%;
-}
-
-/* Services uses its existing crew/project image as the full hero background. */
-body .services-hero {
-  isolation: isolate;
-  min-height: clamp(430px, 52vw, 650px);
-  display: flex;
-  align-items: center;
-  background:
-    linear-gradient(90deg, rgba(4, 17, 10, 0.94) 0%, rgba(4, 17, 10, 0.80) 45%, rgba(4, 17, 10, 0.50) 75%, rgba(4, 17, 10, 0.62) 100%),
-    linear-gradient(0deg, rgba(4, 17, 10, 0.42), rgba(4, 17, 10, 0.08) 55%),
-    url('../images/media/crew-truck-trailer.jpg') center 58% / cover no-repeat;
-}
-
-body .services-hero-copy {
-  position: relative;
-  z-index: 2;
-  margin-bottom: 0;
-}
-
-body .services-hero-photo {
-  display: none;
-}
-
-/* Homepage video backgrounds: never show the old poster artwork beneath
-   semi-transparent video frames. Use a flat dark base instead. */
-body .hero,
-body .work-reel {
-  background: var(--pine-950) !important;
-}
-
-body .hero-video,
-body .work-video {
-  opacity: 0.46 !important;
-}
-
 @media (max-width: 700px) {
-  .page-header,
-  body .services-hero {
-    min-height: 430px;
-  }
-
-  .page-header-media {
-    width: auto;
-    aspect-ratio: auto;
-  }
-
-  .page-header-media::after {
-    background:
-      linear-gradient(90deg, rgba(4, 17, 10, 0.92), rgba(4, 17, 10, 0.74)),
-      linear-gradient(0deg, rgba(4, 17, 10, 0.52), rgba(4, 17, 10, 0.16));
-  }
-
-  body .services-hero {
-    background-position: center 55%;
-  }
+  body .page-header, body .services-hero { padding: 2.5rem 0 3.1rem; }
+  body .page-header-grid, body .services-hero .container { grid-template-columns: 100%; gap: 2rem; }
+  body .services-hero-photo-frame, body .page-header-media { height: clamp(195px,58vw,300px); width: 96%; margin: auto; border-width: 5px; box-shadow: 5px 6px 0 var(--shoot); }
+  body .page-header::after, body .services-hero::after { height: 75%; width: 92%; }
+  body .quote-banner::after { display: none; }
+  body .services-hero h1, body .page-header h1 { font-size: clamp(2.4rem,11vw,3.6rem); }
 }

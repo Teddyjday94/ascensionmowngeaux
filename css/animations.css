@@ -80,10 +80,10 @@ html.motion-ready {
 }
 
 .site-header.is-scrolled {
-  background: rgba(7, 21, 13, 0.985);
+  background: var(--paper);
   border-bottom-color: rgba(148, 207, 62, 0.22);
   box-shadow: 0 12px 34px rgba(4, 17, 10, 0.22);
-  backdrop-filter: blur(22px);
+  backdrop-filter: none;
 }
 
 .site-header.is-scrolled .header-inner {
@@ -413,4 +413,22 @@ p.motion-heading {
   transition: none !important;
   animation: none !important;
   will-change: auto !important;
+}
+
+/* A single pass over the photos. The page remains readable without JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .project-motion.is-visible img,
+  .motion-ready .gallery-grid .photo-placeholder.is-visible img {
+    animation: settle-photo .85s cubic-bezier(.2,.7,.2,1);
+  }
+  .motion-ready .project-motion.is-visible .field-label::before,
+  .motion-ready .project-motion.is-visible .surface-list a {
+    animation: settle-line .5s ease-out;
+  }
+  .motion-ready .project-motion.is-visible .surface-list a:nth-child(even) { animation-delay: .09s; }
+  @keyframes settle-photo {
+    from { transform: scale(1.065) translateY(1.8%); filter: saturate(.68); }
+    to { transform: none; filter: none; }
+  }
+  @keyframes settle-line { from { transform: translateY(8px); } to { transform: none; } }
 }

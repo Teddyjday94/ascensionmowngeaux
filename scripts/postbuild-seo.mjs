@@ -144,36 +144,12 @@ function faqSection(data) {
 </section>`;
 }
 
-function addLocalProof(html) {
-  const section = `<section class="section-white" aria-labelledby="local-seo-proof-heading">
-  <div class="container">
-    <div class="section-head">
-      <p class="kicker">Local and established</p>
-      <h2 id="local-seo-proof-heading">A lawn and landscape crew rooted in Ascension Parish.</h2>
-      <p>Ascension Mow N' Geaux has served local properties for years and is listed with the Ascension Chamber of Commerce. The core service area includes Prairieville, Gonzales, Baton Rouge and nearby Ascension Parish communities.</p>
-    </div>
-    <div class="service-detail-grid">
-      <article class="service-detail"><h3>Prairieville, LA 70769</h3><p>Lawn maintenance, landscaping, irrigation, sod, dirt work and pressure washing for residential and commercial properties.</p></article>
-      <article class="service-detail"><h3>Gonzales, LA 70737</h3><p>Recurring lawn care and project work from landscape cleanup and irrigation to grading, hauling and property improvements.</p></article>
-      <article class="service-detail"><h3>Ascension Parish</h3><p>One local crew for routine maintenance and larger outdoor projects, with service scope matched to the property.</p></article>
-      <article class="service-detail"><h3>Local business listing</h3><p><a href="https://business.ascensionchamber.com/member-directory/Search/lawn-care-maintenance-684576" target="_blank" rel="noopener">View the Ascension Chamber of Commerce lawn care directory</a>.</p></article>
-    </div>
-  </div>
-</section>`;
-
-  return html.replace('<section class="cta-band">', `${section}\n<section class="cta-band">`);
-}
-
 for (const file of rootPages) {
   const path = resolve(out, file);
   let html = await readFile(path, 'utf8');
   for (const [from, to] of hrefReplacements) html = html.replaceAll(`href="${from}"`, `href="${to}"`);
   if (file === 'index.html' && !html.includes('css/services-page.css')) {
     html = html.replace('</head>', '<link rel="stylesheet" href="css/services-page.css">\n</head>');
-  }
-  if (file === 'index.html') {
-    html = html.replace('<h1>Good work shows from the road.</h1>', '<h1>Lawn care and landscaping that shows from the road.</h1>');
-    html = addLocalProof(html);
   }
   await writeFile(path, html);
 }

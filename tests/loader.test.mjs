@@ -6,19 +6,14 @@ import test from 'node:test';
 const root = resolve(import.meta.dirname, '..');
 const read = (path) => readFileSync(resolve(root, path), 'utf8');
 
-test('homepage loader uses the uploaded video directly without Vimeo dependencies', () => {
+test('homepage opens on the real project without blocking on video', () => {
   const homepage = read('index.html');
-  const script = read('js/loader.js');
-  const css = read('css/loader.css');
-
-  assert.match(
-    homepage,
-    /<video[^>]*data-loader-video[^>]*autoplay[^>]*muted[^>]*loop[^>]*playsinline[^>]*>[\s\S]*?<source src="media\/ascension-loader-bg\.mp4" type="video\/mp4">[\s\S]*?<\/video>/,
-  );
-  assert.doesNotMatch(homepage, /vimeo/i);
-  assert.match(script, /querySelector\('\[data-loader-video\]'\)/);
-  assert.doesNotMatch(script, /hero-mowing\.mp4|createElement\('video'\)/);
-  assert.match(css, /\.amng-loader__media/);
+  assert.match(homepage, /src="images\/landscape-bed-front-01\.jpg"[^>]*fetchpriority="high"/);
+  assert.doesNotMatch(homepage, /vimeo|data-loader-video|js\/loader\.js|bayou-mower/i);
+  assert.match(homepage, /<video[^>]*controls[^>]*playsinline[^>]*preload="none"/);
+  assert.doesNotMatch(homepage, /<video[^>]*autoplay/);
+  assert.match(homepage, /data-clip="landscape-bed-walkthrough"/);
+  assert.match(homepage, /data-clip="site-prep-equipment"/);
 });
 
 test('loader MP4 is a compact browser-streamable asset', () => {

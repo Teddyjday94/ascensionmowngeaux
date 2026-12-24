@@ -68,9 +68,10 @@ const services = [
     title: "Lawn Care in Prairieville & Gonzales, LA | Ascension Mow N' Geaux",
     description: 'Weekly and biweekly lawn care in Prairieville, Gonzales and nearby areas, including mowing, edging, string trimming, blowing and targeted herbicide application.',
     eyebrow: 'Lawn Care / Ascension & Livingston Parishes',
-    h1: 'Lawn care that keeps the whole property looking finished.',
-    intro: 'Routine lawn maintenance for homes and commercial properties across Prairieville, Gonzales and nearby communities. Each visit is built around clean lines, dependable scheduling and leaving hard surfaces clear before the crew pulls away.',
-    image: '../images/fresh-mow-lawn.jpg',
+    h1: 'Lawn care, edge to edge.',
+    intro: 'We mow, trim and edge lawns in Prairieville, Gonzales and nearby communities. Every visit ends with a clean sweep of the driveway and walks.',
+    image: '../images/commercial-mowing-estate.jpg',
+    sectionImage: { path: '../images/fresh-mow-driveway.jpg', alt: 'Fresh cut along the driveway', position: 'center 56%' },
     imageAlt: 'Freshly mowed and edged residential lawn in the Ascension Parish area',
     pills: ['Weekly & biweekly service', 'Mowing', 'String trimming', 'Edging', 'Blowing', 'Residential & commercial'],
     details: [
@@ -79,7 +80,6 @@ const services = [
       ['Property Awareness', 'Bare spots, drainage concerns and other visible problem areas can be flagged while the crew is already on the property.'],
       ['Herbicide Application', 'Targeted treatment can be used for appropriate problem areas as part of a practical maintenance plan.'],
     ],
-    secondaryId: 'herbicide-application',
     secondaryHeading: 'Lawn maintenance for Prairieville, Gonzales and surrounding communities.',
     secondaryText: 'Ascension Mow N’ Geaux serves properties throughout Ascension and Livingston Parishes, including Prairieville, Gonzales, Baton Rouge and Livingston. If a lawn also needs sod, bed cleanup, irrigation repair or dirt work, those services can be coordinated with the same local crew.',
     related: [['Landscaping', 'landscaping.html'], ['Irrigation', 'irrigation.html'], ['Dirt Work', 'dirt-work-site-work.html']],
@@ -92,8 +92,8 @@ const services = [
     title: "Landscaping in Prairieville & Gonzales, LA | Ascension Mow N' Geaux",
     description: 'Landscape cleanup, bed renovation, design and installation, hedge pruning, mulch and sod installation in Prairieville, Gonzales and surrounding Louisiana communities.',
     eyebrow: 'Landscaping / Prairieville & Gonzales',
-    h1: 'Landscaping built around how the property actually works.',
-    intro: 'From overgrown beds to new landscape installs, the work starts with the conditions already on the property: drainage, sun, traffic, maintenance needs and the way the finished space should look from the road.',
+    h1: 'Make room for a new landscape.',
+    intro: 'From clearing overgrown beds to planting a new front yard, we plan around the sun, drainage and time you want to spend on upkeep.',
     image: '../images/landscape-bed-front-01.jpg',
     imageAlt: 'Completed landscape bed installation with fresh edging and plantings',
     sectionImage: {
@@ -108,7 +108,6 @@ const services = [
       ['Sod Installation', 'Site preparation and grading come before installation so new turf starts on workable ground instead of covering an existing problem.'],
       ['Ongoing Maintenance', 'Landscape work can be paired with routine lawn service so the finished property stays maintained after installation.'],
     ],
-    secondaryId: 'sod-installation',
     secondaryHeading: 'Landscape projects across Ascension and Livingston Parishes.',
     secondaryText: 'The crew works throughout Prairieville, Gonzales, Baton Rouge, Livingston and nearby communities. Projects can also overlap with irrigation, grading and hauling, which helps keep the work on one schedule instead of coordinating several contractors.',
     related: [['Lawn Care', 'lawn-care.html'], ['Irrigation', 'irrigation.html'], ['Dirt Work', 'dirt-work-site-work.html']],
@@ -121,10 +120,10 @@ const services = [
     title: "Irrigation Repair & Installation in Prairieville, LA | Ascension Mow N' Geaux",
     description: 'Irrigation installation, repairs, drip lines and seasonal adjustments for lawns and landscape beds in Prairieville, Gonzales and nearby Ascension Parish communities.',
     eyebrow: 'Irrigation / Ascension Parish',
-    h1: 'Irrigation that puts water where the lawn and beds need it.',
-    intro: 'New zones, drip lines, repairs and seasonal adjustments help keep a small coverage problem from turning into dry turf, washed-out beds or wasted water. Install work is trenched, connected and tested before the job is called finished.',
+    h1: 'Irrigation for lawns and beds.',
+    intro: 'We install and repair sprinkler zones and drip lines. We test each one and adjust the coverage for your lawn and garden beds.',
     image: '../images/irrigation-trench.jpg',
-    imageAlt: 'Residential irrigation line installation trenched through a lawn',
+    imageAlt: 'Pipe laid in a trench across a residential yard',
     pills: ['New systems', 'Repairs', 'Drip lines', 'Coverage adjustments', 'Seasonal checks'],
     details: [
       ['System Repairs', 'Broken heads, valves and coverage gaps can be diagnosed and repaired before they create larger lawn or landscape problems.'],
@@ -145,8 +144,8 @@ const services = [
     title: "Dirt Work & Grading in Gonzales & Prairieville, LA | Ascension Mow N' Geaux",
     description: 'Dirt work, grading, leveling, excavation, trenching, material delivery and debris haul-off in Gonzales, Prairieville and surrounding Ascension Parish areas.',
     eyebrow: 'Dirt Work & Site Work / Ascension Parish',
-    h1: 'Dirt work that gets the ground ready for what comes next.',
-    intro: 'Grading, leveling, excavation and material movement are often the part of a project that everything else depends on. The crew can shape the site, move material and haul debris so the next phase is not waiting on another contractor.',
+    h1: 'Dirt work from clearing to grading.',
+    intro: 'Our crew clears lots, moves soil, levels the ground and hauls away debris. One call covers the prep work before your next build.',
     image: '../images/excavator-dirt-work.jpg',
     imageAlt: 'Excavator performing residential dirt work and site preparation',
     sectionImage: {
@@ -161,7 +160,6 @@ const services = [
       ['Site Preparation', 'Clearing and ground preparation create a more workable starting point for sod, landscaping and outdoor projects.'],
       ['Dump Trailer Services', 'Material delivery, debris haul-off and job cleanup are quoted around the load, access and actual project scope.'],
     ],
-    secondaryId: 'dump-trailer-services',
     secondaryHeading: 'Site work and hauling around Gonzales, Prairieville and Ascension Parish.',
     secondaryText: 'Dirt work is available throughout the core Ascension and Livingston Parish service area. Because the same crew also handles landscaping, sod and irrigation, the rough work and finish work can stay on a more coordinated timeline.',
     related: [['Landscaping', 'landscaping.html'], ['Irrigation', 'irrigation.html'], ['Lawn Care', 'lawn-care.html']],
@@ -174,10 +172,9 @@ const services = [
     title: "Pressure Washing in Prairieville & Gonzales, LA | Ascension Mow N' Geaux",
     description: 'Pressure washing for driveways, patios, walkways and fences in Prairieville, Gonzales and nearby communities, using pressure and technique matched to the surface.',
     eyebrow: 'Pressure Washing / Prairieville & Gonzales',
-    h1: 'Pressure washing that cleans the surface without treating everything the same.',
-    intro: 'Concrete, pavers, patios, walkways and fences do not all need the same approach. Cleaning pressure and technique are matched to the material so buildup is removed without using one aggressive setting everywhere.',
-    image: '../images/pressure-washed-driveway.jpg',
-    imageAlt: 'Freshly pressure washed residential concrete driveway',
+    h1: 'A fresh start for patios and driveways.',
+    intro: 'We match the pressure and cleaning method to each surface, from concrete walks and pavers to wood fences.',
+    image: null,
     pills: ['Driveways', 'Patios', 'Walkways', 'Fences', 'Residential properties'],
     details: [
       ['Driveway Cleaning', 'Concrete driveways can collect organic buildup, dirt and traffic marks that make the whole front of a property look tired.'],
@@ -290,6 +287,14 @@ function schemaFor(page, service) {
 }
 
 function injectSeo(html, page, service = null) {
+  const covers = {
+    '/': '/images/landscape-bed-front-01.jpg',
+    '/gallery.html': '/images/landscape-bed-edge-01.jpg',
+    '/request-a-quote.html': '/images/logo.png',
+  };
+  const previewPhoto = service
+    ? new URL(service.image || '../images/logo.png', absolute('/services/' + service.file)).href
+    : covers[page.path] ? absolute(covers[page.path]) : ogImage;
   const canonicalPath = service ? `/services/${service.file}` : page.path;
   const canonical = absolute(canonicalPath);
   const robots = indexingEnabled
@@ -324,12 +329,12 @@ function injectSeo(html, page, service = null) {
     `<meta property="og:title" content="${escapeHtml(page.title)}">`,
     `<meta property="og:description" content="${escapeHtml(page.description)}">`,
     `<meta property="og:url" content="${canonical}">`,
-    `<meta property="og:image" content="${ogImage}">`,
+    `<meta property="og:image" content="${previewPhoto}">`,
     `<meta property="og:locale" content="en_US">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeHtml(page.title)}">`,
     `<meta name="twitter:description" content="${escapeHtml(page.description)}">`,
-    `<meta name="twitter:image" content="${ogImage}">`,
+    `<meta name="twitter:image" content="${previewPhoto}">`,
     `<script type="application/ld+json">${JSON.stringify(schemaFor(page, service))}</script>`,
   ].join('\n');
 
@@ -337,11 +342,11 @@ function injectSeo(html, page, service = null) {
   return html;
 }
 
-function serviceHeader() {
+function serviceHeader(service) {
   return `<header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="../index.html" aria-label="Ascension Mow N' Geaux home"><img src="../images/logo.png" alt="Ascension Mow N' Geaux"></a>
-    <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="field-call" href="tel:12253331991" aria-label="Call (225) 333-1991"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 3h4l2 5-3 3q2 4 6 6l3-3 5 2v4q0 2-3 2C10 21 3 14 2 6q0-3 2-3Z"/></svg><span>(225) 333-1991</span></a> <button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="site-navigation" aria-label="Primary navigation">
       <ul class="nav-list">
         <li><a href="../index.html">Home</a></li>
@@ -365,7 +370,7 @@ function serviceHeader() {
         </li>
         <li><a href="../gallery.html">Gallery</a></li>
       </ul>
-      <a class="header-cta" href="../request-a-quote.html">Get a Quote</a>
+      <a class="header-cta" href="../request-a-quote.html?service=${service.slug}">Get a Quote</a>
     </nav>
   </div>
   <button class="nav-backdrop" type="button" aria-label="Close menu" hidden></button>
@@ -385,10 +390,14 @@ function serviceFooter() {
 }
 
 function servicePage(service) {
+  const quoteHref = '../request-a-quote.html?service=' + service.slug;
+  const album = { 'lawn-care': 'lawn', landscaping: 'landscaping', irrigation: 'irrigation', 'dirt-work-site-work': 'site' }[service.slug];
+  const projectLink = album ? `<a class="field-link" href="../gallery.html?view=${album}#projects">See ${escapeHtml(service.name.toLowerCase())} photos →</a>` : '';
   const detailCards = service.details.map(([heading, text], index) => {
     const id = index === 1 && service.slug === 'landscaping' ? 'design-build'
       : index === 2 && service.slug === 'landscaping' ? 'sod-installation'
       : index === 3 && service.slug === 'dirt-work-site-work' ? 'dump-trailer-services'
+      : index === 3 && service.slug === 'lawn-care' ? 'herbicide-application'
       : undefined;
     return `<article class="service-detail"${id ? ` id="${id}"` : ''}><h3>${escapeHtml(heading)}</h3><p>${escapeHtml(text)}</p></article>`;
   }).join('\n');
@@ -414,7 +423,7 @@ function servicePage(service) {
 <link rel="stylesheet" href="../css/services-page.css">
 </head>
 <body>
-${serviceHeader()}
+${serviceHeader(service)}
 <main>
   <section class="services-hero">
     <div class="container">
@@ -422,7 +431,15 @@ ${serviceHeader()}
         <div><p class="kicker">${escapeHtml(service.eyebrow)}</p><h1>${escapeHtml(service.h1)}</h1></div>
         <p>${escapeHtml(service.intro)}</p>
       </div>
-      <figure class="services-hero-photo"><div class="services-hero-photo-frame"><img src="${service.image}" alt="${escapeHtml(service.imageAlt)}"></div><figcaption>Real project work from the Ascension Mow N' Geaux crew.</figcaption></figure>
+      ${service.image ? `<figure class="services-hero-photo"><div class="services-hero-photo-frame"><img src="${service.image}" alt="${escapeHtml(service.imageAlt)}"></div></figure>`
+        : `<div class="service-visual surface-card"><h3>What needs cleaning?</h3>
+<div class="surface-list">
+<a href="../request-a-quote.html?service=pressure-washing&amp;surface=driveway">Driveway</a>
+<a href="../request-a-quote.html?service=pressure-washing&amp;surface=patio">Patio</a>
+<a href="../request-a-quote.html?service=pressure-washing&amp;surface=walkway">Walkway</a>
+<a href="../request-a-quote.html?service=pressure-washing&amp;surface=fence">Fence</a>
+</div></div>`}
+
     </div>
   </section>
   <section class="service-section service-section-light" id="${service.slug === 'pressure-washing' ? 'pressure-washing' : service.slug}">
@@ -435,22 +452,18 @@ ${serviceHeader()}
         <div class="service-pill-row" aria-label="${escapeHtml(service.name)} service highlights">${pills}</div>
         <div class="service-detail-grid">${detailCards}</div>
       </div>
-      <div class="service-visual"><figure class="service-photo">${sectionPhoto(service)}<figcaption>${escapeHtml(service.name)} project work in the local service area.</figcaption></figure></div>
+      ${service.sectionImage ? `<div class="service-visual"><figure class="service-photo">${sectionPhoto(service)}<figcaption>${escapeHtml(service.sectionImage.alt)}</figcaption></figure>${projectLink}</div>` : `<aside class="quote-tip"><h3>Planning your project?</h3><p>${service.image ? 'Tell us where the lawn stays dry or where you have seen a leak. A photo of the affected area helps the crew plan a visit.' : 'Include the surfaces you want cleaned. If you can, attach one wide shot and a close-up of any stains to your request.'}</p><a class="btn btn-primary" href="${quoteHref}">Plan my quote</a>${projectLink}</aside>`}
     </div>
   </section>
-  <section class="service-section service-section-parchment" id="${service.secondaryId}">
-    <div class="container service-section-grid reverse">
-      <div class="service-copy">
-        <p class="kicker">Related property services</p>
-        <h2>One local crew when the job crosses categories.</h2>
-        <p>Many outdoor projects overlap. Lawn work may expose drainage issues, landscape installation may need irrigation, and sod may need grading first. Ascension Mow N' Geaux can quote the work that fits the property instead of forcing every project into one service box.</p>
-        <div class="service-pill-row" aria-label="Related services">${related}</div>
-        <p class="service-note">Serving Prairieville, Gonzales, Baton Rouge, Livingston and surrounding areas in Ascension and Livingston Parishes.</p>
-      </div>
-      <div class="service-visual"><figure class="service-photo"><img src="../images/media/crew-truck-trailer.jpg" alt="Ascension Mow N' Geaux truck, trailer and equipment ready for a local property project"><figcaption>Local equipment and one crew for property work from routine maintenance to larger projects.</figcaption></figure></div>
+  <section class="service-section service-section-parchment" id="${service.secondaryId || 'related-services'}">
+    <div class="container service-copy related-copy">
+      <p class="kicker">Related property services</p>
+      <h2>What else does your yard need?</h2>
+      <p>Choose several services in one quote request for your property in Prairieville, Gonzales, Baton Rouge or nearby communities.</p>
+      <div class="service-pill-row" aria-label="Related services">${related}</div>
     </div>
   </section>
-  <section class="services-cta"><div class="container"><div><p class="kicker">Get a local quote</p><h2>Tell us what the property needs.</h2><p>Send the project details and the crew can follow up on scope, access and scheduling.</p></div><a class="btn btn-primary" href="../request-a-quote.html">Request a Free Quote</a></div></section>
+  <section class="services-cta"><div class="container"><div><p class="kicker">Get a local quote</p><h2>Tell us what the property needs.</h2><p>Send the project details and the crew can follow up on scope, access and scheduling.</p></div><a class="btn btn-primary" href="${quoteHref}">Request a Free Quote</a></div></section>
 </main>
 ${serviceFooter()}
 <script src="../js/main.js"></script>
@@ -461,7 +474,7 @@ ${serviceFooter()}
 
 function sectionPhoto(service) {
   const photo = service.sectionImage;
-  if (!photo) return `<img src="${service.image}" alt="${escapeHtml(service.imageAlt)}">`;
+  if (photo.path) return `<img src="${photo.path}" style="object-position: ${photo.position}" alt="${escapeHtml(photo.alt)}" loading="lazy">`;
   return `<img src="${photo.base}-800w.jpg" srcset="${photo.base}-800w.jpg 800w, ${photo.base}.jpg 1800w" sizes="(max-width: 900px) 100vw, 50vw" style="object-position: ${photo.position}" alt="${escapeHtml(photo.alt)}" loading="lazy">`;
 }
 
@@ -478,29 +491,6 @@ for (const file of ['favicon.ico', 'apple-touch-icon.png']) await copyDir(file);
 for (const [file, page] of Object.entries(pages)) {
   const source = resolve(root, file);
   let html = await readFile(source, 'utf8');
-  if (file === 'index.html') {
-    html = html.replace(
-      '<section class="cta-band">',
-      `<section class="section-white" aria-labelledby="local-service-area-heading">
-    <div class="container">
-      <div class="section-head">
-        <p class="kicker">Local service area</p>
-        <h2 id="local-service-area-heading">Lawn care and property services across Ascension and Livingston Parishes.</h2>
-        <p>Ascension Mow N' Geaux serves Prairieville, Gonzales, Baton Rouge, Livingston and nearby communities with lawn maintenance, landscaping, irrigation, dirt work, hauling and pressure washing.</p>
-      </div>
-      <div class="service-pill-row" aria-label="Popular local services">
-        <a class="service-pill" href="services/lawn-care.html">Lawn Care</a>
-        <a class="service-pill" href="services/landscaping.html">Landscaping</a>
-        <a class="service-pill" href="services/irrigation.html">Irrigation</a>
-        <a class="service-pill" href="services/dirt-work-site-work.html">Dirt Work</a>
-        <a class="service-pill" href="services/soft-washing-pressure-washing.html">Pressure Washing</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">`
-    );
-  }
   html = injectSeo(html, page);
   await writeFile(resolve(out, file), html);
 }
