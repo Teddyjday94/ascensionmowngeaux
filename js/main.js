@@ -548,7 +548,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var activeIndex = 0;
     var controls = document.createElement('div');
     controls.className = 'photo-controls';
-    controls.innerHTML = '<button type="button" aria-label="Previous photo">←</button><span aria-live="polite"></span><button type="button" aria-label="Next photo">→</button>';
+    controls.innerHTML = '<button type="button" aria-label="Previous photo"><i aria-hidden="true" class="ui-icon ui-back"></i></button><span aria-live="polite"></span><button type="button" aria-label="Next photo"><i aria-hidden="true" class="ui-icon ui-forward"></i></button>';
     lightbox.appendChild(controls);
 
     var copyLink = document.createElement('button');

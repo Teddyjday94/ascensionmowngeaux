@@ -392,7 +392,7 @@ function serviceFooter() {
 function servicePage(service) {
   const quoteHref = '../request-a-quote.html?service=' + service.slug;
   const album = { 'lawn-care': 'lawn', landscaping: 'landscaping', irrigation: 'irrigation', 'dirt-work-site-work': 'site' }[service.slug];
-  const projectLink = album ? `<a class="field-link" href="../gallery.html?view=${album}#projects">See ${escapeHtml(service.name.toLowerCase())} photos →</a>` : '';
+  const projectLink = album ? `<a class="field-link" href="../gallery.html?view=${album}#projects">See ${escapeHtml(service.name.toLowerCase())} photos <i aria-hidden="true" class="ui-icon ui-forward"></i></a>` : '';
   const detailCards = service.details.map(([heading, text], index) => {
     const id = index === 1 && service.slug === 'landscaping' ? 'design-build'
       : index === 2 && service.slug === 'landscaping' ? 'sod-installation'
